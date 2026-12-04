@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltex — Settings (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2a77aa7792ab6f3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7F33FF',
+        'primary-text': '#A377FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5900C7',
+        'on-primary-container': '#F6EDFF',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#000000',
+        'surface': '#09090E',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#06060A',
+        'surface-container-low': '#121212',
+        'surface-container': '#14141E',
+        'surface-container-high': '#1B1B28',
+        'on-surface-variant': '#848E9C',
+        'outline': '#1E1E2D',
+        'outline-variant': '#2C2C40',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-x': '30px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative flex flex-col min-h-screen w-full bg-surface text-on-surface overflow-x-hidden">
+    <!-- Top ambient violet radial glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[280px] z-0" style="background: radial-gradient(circle at center top, rgba(127, 51, 255, 0.20) 0%, transparent 70%);"></div>
+
+    <!-- Desktop Top App Bar -->
+    <header class="relative z-10 w-full border-b border-outline bg-surface">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../voltex-home-desktop/VoltexHomeDesktop.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Voltex">
+                <path d="M8 9L18 28L28 9H22.2L18 17.6L13.8 9H8Z" fill="#7F33FF"></path>
+                <path d="M15.2 9L18 14.8L20.8 9H15.2Z" fill="#FFFFFF"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voltex</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="../voltex-home-desktop/VoltexHomeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Home</a>
+            <a href="../voltex-markets-desktop/VoltexMarketsDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Markets</a>
+            <a href="../voltex-trade-desktop/VoltexTradeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Trade</a>
+            <a href="../voltex-wallet-desktop/VoltexWalletDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Wallet</a>
+            <a href="../voltex-support-desktop/VoltexSupportDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Support</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline px-gutter-sm py-gutter-xs rounded-full">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success">LIVE</span>
+          </div>
+          <a href="VoltexSettingsDesktop.html" aria-current="page" aria-label="Settings" class="w-9 h-9 rounded bg-surface-container border border-primary text-primary-text inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </a>
+          <button type="button" aria-label="Account profile" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center">
+            <span data-design-text-token="label-md">AK</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Desktop Workspace -->
+    <main class="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left Column: Profile Identity & Session (4 cols) -->
+      <div class="col-span-4 flex flex-col gap-gutter-lg">
+        <section aria-label="Profile" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary text-on-primary font-headline text-title-md flex items-center justify-center shrink-0">
+                <span data-design-text-token="title-md">AK</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Aung Kyaw</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">aungkyaw@gmail.com</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-full">Verified</span>
+          </div>
+
+          <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Account ID</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">VTX-1042</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Security Tier</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text">Level 2 · 2FA Active</span>
+            </div>
+          </div>
+
+          <a href="../voltex-login-desktop/VoltexLoginDesktop.html" class="w-full bg-surface-container-high border border-outline text-error font-label text-label-lg py-gutter-md px-gutter-lg rounded text-center hover:border-outline-variant transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Log Out</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- Right Column: Security & Preferences (8 cols) -->
+      <div class="col-span-8 flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Account Settings</h1>
+        </div>
+
+        <!-- Security Group -->
+        <section aria-label="Security settings" class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Security</h2>
+          <div class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-primary-text text-[20px]">verified_user</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Two-Factor Auth (2FA)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Authenticator app enabled</span>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Two-Factor Auth" class="toggle-switch w-11 h-6 rounded-full bg-primary p-gutter-xs flex items-center justify-end transition-colors duration-state-change ease-state-change">
+                <span class="w-4 h-4 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+
+            <a href="../voltex-forgot-password/VoltexForgotPassword.html" class="flex items-center justify-between px-gutter-lg py-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">lock_reset</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Change Password</span>
+              </div>
+              <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Preferences Group -->
+        <section aria-label="Preferences" class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Preferences</h2>
+          <div class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Display Currency</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text">USD ($)</span>
+            </div>
+
+            <a href="../voltex-language/VoltexLanguage.html" class="flex items-center justify-between px-gutter-lg py-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">language</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Language</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text">English (100)</span>
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+              </div>
+            </a>
+
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications_active</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Price Alerts</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Price Alerts" class="toggle-switch w-11 h-6 rounded-full bg-primary p-gutter-xs flex items-center justify-end transition-colors duration-state-change ease-state-change">
+                <span class="w-4 h-4 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+
+            <a href="../voltex-support-desktop/VoltexSupportDesktop.html" class="flex items-center justify-between px-gutter-lg py-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-primary-text text-[20px]">support_agent</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Online Customer Service</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">24/7</span>
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var switches = document.querySelectorAll('.toggle-switch');
+      switches.forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          sw.className = next
+            ? 'toggle-switch w-11 h-6 rounded-full bg-primary p-gutter-xs flex items-center justify-end transition-colors duration-state-change ease-state-change'
+            : 'toggle-switch w-11 h-6 rounded-full bg-surface-container-high border border-outline p-gutter-xs flex items-center justify-start transition-colors duration-state-change ease-state-change';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

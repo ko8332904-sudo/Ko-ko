@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltex — Customer Service (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2a77aa7792ab6f3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7F33FF',
+        'primary-text': '#A377FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5900C7',
+        'on-primary-container': '#F6EDFF',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#000000',
+        'surface': '#09090E',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#06060A',
+        'surface-container-low': '#121212',
+        'surface-container': '#14141E',
+        'surface-container-high': '#1B1B28',
+        'on-surface-variant': '#848E9C',
+        'outline': '#1E1E2D',
+        'outline-variant': '#2C2C40',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-x': '30px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative flex flex-col min-h-screen w-full bg-surface text-on-surface overflow-x-hidden">
+    <!-- Top ambient violet radial glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[280px] z-0" style="background: radial-gradient(circle at center top, rgba(127, 51, 255, 0.20) 0%, transparent 70%);"></div>
+
+    <!-- Desktop Top App Bar -->
+    <header class="relative z-10 w-full border-b border-outline bg-surface">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../voltex-home-desktop/VoltexHomeDesktop.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Voltex">
+                <path d="M8 9L18 28L28 9H22.2L18 17.6L13.8 9H8Z" fill="#7F33FF"></path>
+                <path d="M15.2 9L18 14.8L20.8 9H15.2Z" fill="#FFFFFF"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voltex</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="../voltex-home-desktop/VoltexHomeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Home</a>
+            <a href="../voltex-markets-desktop/VoltexMarketsDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Markets</a>
+            <a href="../voltex-trade-desktop/VoltexTradeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Trade</a>
+            <a href="../voltex-wallet-desktop/VoltexWalletDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Wallet</a>
+            <a href="VoltexSupportDesktop.html" aria-current="page" data-design-text-token="label-md" class="font-label text-label-md text-primary-text">Support</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline px-gutter-sm py-gutter-xs rounded-full">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success">ONLINE</span>
+          </div>
+          <a href="../voltex-settings-desktop/VoltexSettingsDesktop.html" aria-label="Settings" class="w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </a>
+          <button type="button" aria-label="Account profile" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center">
+            <span data-design-text-token="label-md">AK</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Desktop Workspace -->
+    <main class="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left Column: Support Status & Quick Topics (4 cols) -->
+      <div class="col-span-4 flex flex-col gap-gutter-lg">
+        <section aria-label="Support status" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span aria-hidden="true" class="material-symbols-outlined text-[24px]">support_agent</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voltex 24/7 Live Desk</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Avg. reply ~2 min · #VTX-9482</span>
+              </div>
+            </div>
+            <span aria-hidden="true" class="material-symbols-outlined text-primary-text text-[22px]">verified</span>
+          </div>
+
+          <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Account</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">Aung Kyaw · VTX-1042</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Priority</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Verified Member</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Topic Chips -->
+        <section aria-label="Quick topics" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quick Topics</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-topic="I need help with a pending USDT deposit." class="topic-chip bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Deposit Issue</span>
+            </button>
+            <button type="button" data-topic="My withdrawal is still processing. Can you check?" class="topic-chip bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Withdraw Delay</span>
+            </button>
+            <button type="button" data-topic="How do I complete KYC verification?" class="topic-chip bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">KYC Help</span>
+            </button>
+            <button type="button" data-topic="I want to update my 2FA security settings." class="topic-chip bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">2FA Reset</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live Support Chat (8 cols) -->
+      <section aria-label="Live support chat" class="col-span-8 bg-surface-container border border-outline rounded-md flex flex-col min-h-[640px]">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-title-md text-on-surface">Customer Service Chat</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Connected to Voltex Support Desk</span>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text">Ticket #VTX-9482</span>
+        </div>
+
+        <!-- Chat Messages Feed -->
+        <div id="chat-feed" class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col items-start gap-gutter-xs max-w-[75%]">
+            <div class="bg-surface-container-high border border-outline rounded-md px-gutter-md py-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Hello Aung Kyaw! Welcome to Voltex Support. How can we assist you today?</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant px-gutter-xs">Support · 21:50</span>
+          </div>
+
+          <div class="flex flex-col items-end gap-gutter-xs self-end max-w-[75%]">
+            <div class="bg-primary text-on-primary rounded-md px-gutter-md py-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-pretty">Hi, I want to check my USDT TRC20 deposit status.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant px-gutter-xs">You · 21:51</span>
+          </div>
+
+          <div class="flex flex-col items-start gap-gutter-xs max-w-[75%]">
+            <div class="bg-surface-container-high border border-outline rounded-md px-gutter-md py-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Sure! Your TRC20 transfer is being confirmed on-chain and will credit to your wallet shortly.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant px-gutter-xs">Support · 21:52</span>
+          </div>
+        </div>
+
+        <!-- Message Composer -->
+        <form id="chat-form" class="p-gutter-lg border-t border-outline flex items-center gap-gutter-sm" onsubmit="event.preventDefault();">
+          <label class="flex-1 block">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Message</span>
+            <div class="flex items-center bg-surface border border-outline rounded px-gutter-md transition-colors duration-state-change ease-state-change focus-within:border-primary">
+              <input id="chat-input" type="text" placeholder="Type your message to Voltex Support..." required class="flex-1 bg-transparent border-none text-on-surface placeholder-on-surface-variant font-body text-body-md py-gutter-sm focus:ring-0 focus:outline-none">
+            </div>
+          </label>
+          <button type="submit" class="bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded inline-flex items-center gap-gutter-xs hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Send</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px]">send</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var chatFeed = document.getElementById('chat-feed');
+      var chatForm = document.getElementById('chat-form');
+      var chatInput = document.getElementById('chat-input');
+      var chips = document.querySelectorAll('.topic-chip');
+
+      function nowTime() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function appendMessage(text, isUser) {
+        if (!chatFeed) return;
+        var wrap = document.createElement('div');
+        wrap.className = isUser
+          ? 'flex flex-col items-end gap-gutter-xs self-end max-w-[75%]'
+          : 'flex flex-col items-start gap-gutter-xs max-w-[75%]';
+
+        var bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'bg-primary text-on-primary rounded-md px-gutter-md py-gutter-sm'
+          : 'bg-surface-container-high border border-outline rounded-md px-gutter-md py-gutter-sm';
+
+        var p = document.createElement('p');
+        p.setAttribute('data-design-text-token', 'body-md');
+        p.className = isUser
+          ? 'font-body text-body-md text-on-primary text-pretty'
+          : 'font-body text-body-md text-on-surface text-pretty';
+        p.textContent = text;
+        bubble.appendChild(p);
+
+        var meta = document.createElement('span');
+        meta.setAttribute('data-design-text-token', 'label-sm');
+        meta.className = 'font-mono text-label-sm text-on-surface-variant px-gutter-xs';
+        meta.textContent = (isUser ? 'You' : 'Support') + ' · ' + nowTime();
+
+        wrap.appendChild(bubble);
+        wrap.appendChild(meta);
+        chatFeed.appendChild(wrap);
+      }
+
+      function sendUserMessage(text) {
+        var clean = (text || '').trim();
+        if (!clean) return;
+        appendMessage(clean, true);
+        if (chatInput) chatInput.value = '';
+        setTimeout(function () {
+          appendMessage('Thank you! An agent has received your request (#VTX-9482) and is reviewing your account now.', false);
+        }, 500);
+      }
+
+      if (chatForm) {
+        chatForm.addEventListener('submit', function () {
+          sendUserMessage(chatInput ? chatInput.value : '');
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          sendUserMessage(chip.getAttribute('data-topic'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

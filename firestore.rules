@@ -1,0 +1,341 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'ko8332904@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAccountCode(code) {
+      return code is string && code.size() >= 2 && code.size() <= 32 && code.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUser(data) {
+      return data.keys().hasAll([
+        'uid', 'accountId', 'name', 'email', 'balance', 'fundingBalance',
+        'active', 'holdings', 'openOrders', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'uid', 'accountId', 'name', 'email', 'balance', 'fundingBalance',
+        'active', 'holdings', 'openOrders', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      isValidAccountCode(data.accountId) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.email is string && data.email.size() <= 160 &&
+      (data.balance is int || data.balance is float) && data.balance >= 0 &&
+      (data.fundingBalance is int || data.fundingBalance is float) && data.fundingBalance >= 0 &&
+      data.active is bool &&
+      data.holdings is list && data.holdings.size() <= 30 &&
+      (data.holdings.size() == 0 || (
+        data.holdings[0] is map &&
+        data.holdings[0].symbol is string &&
+        data.holdings[0].symbol.size() >= 1 &&
+        data.holdings[0].symbol.size() <= 16 &&
+        (data.holdings[0].balance is int || data.holdings[0].balance is float) &&
+        data.holdings[0].balance >= 0
+      )) &&
+      data.openOrders is list && data.openOrders.size() <= 50 &&
+      (data.openOrders.size() == 0 || (
+        data.openOrders[0] is map &&
+        data.openOrders[0].id is string &&
+        data.openOrders[0].id.size() >= 1 &&
+        data.openOrders[0].id.size() <= 32
+      )) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidRequest(data) {
+      return data.keys().hasAll([
+        'id', 'ownerUid', 'userId', 'name', 'type', 'amount', 'method',
+        'status', 'destination', 'receiptName', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'ownerUid', 'userId', 'name', 'type', 'amount', 'method',
+        'status', 'destination', 'receiptName', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerUid) &&
+      isValidAccountCode(data.userId) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      (data.type == 'Deposit' || data.type == 'Withdraw') &&
+      (data.amount is int || data.amount is float) && data.amount > 0 &&
+      data.method is string && data.method.size() >= 1 && data.method.size() <= 64 &&
+      (data.status == 'pending' || data.status == 'approved' || data.status == 'rejected') &&
+      data.destination is string && data.destination.size() <= 200 &&
+      data.receiptName is string && data.receiptName.size() <= 200 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll([
+        'id', 'ownerUid', 'userId', 'name', 'ticketCode', 'message', 'reply', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'ownerUid', 'userId', 'name', 'ticketCode', 'message', 'reply', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerUid) &&
+      isValidAccountCode(data.userId) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      isValidAccountCode(data.ticketCode) &&
+      data.message is string && data.message.size() >= 1 && data.message.size() <= 2000 &&
+      data.reply is string && data.reply.size() <= 2000 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSupportMessage(data) {
+      return data.keys().hasAll([
+        'id', 'ownerUid', 'userId', 'sender', 'text', 'timeLabel', 'createdAt'
+      ]) && data.keys().hasOnly([
+        'id', 'ownerUid', 'userId', 'sender', 'text', 'timeLabel', 'createdAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerUid) &&
+      isValidAccountCode(data.userId) &&
+      (data.sender == 'user' || data.sender == 'support') &&
+      data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+      data.timeLabel is string && data.timeLabel.size() <= 16 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['id', 'action', 'tone', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'action', 'tone', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 300 &&
+        (data.tone == 'text-success' || data.tone == 'text-error' || data.tone == 'text-primary-text') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+
+    // Users collection (PII protected: owner or admin only; zero-balance self-registration)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isValidId(userId) &&
+        isVerified() &&
+        isValidUser(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().balance == 0 &&
+            incoming().fundingBalance == 0 &&
+            incoming().active == true &&
+            incoming().openOrders.size() == 0 &&
+            (incoming().holdings.size() == 0 || (
+              incoming().holdings.size() == 1 &&
+              incoming().holdings[0].balance == 0
+            ))
+          )
+        );
+
+      allow update: if isValidId(userId) &&
+        isVerified() &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'accountId', 'name', 'email', 'balance', 'fundingBalance',
+            'active', 'holdings', 'openOrders', 'updatedAt'
+          ])) ||
+          (isOwner(userId) &&
+            existing().active == true &&
+            incoming().accountId == existing().accountId &&
+            incoming().name == existing().name &&
+            incoming().email == existing().email &&
+            incoming().active == existing().active &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'holdings', 'fundingBalance', 'openOrders', 'balance', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Deposit & Withdrawal Requests
+    match /requests/{requestId} {
+      allow get: if isValidId(requestId) && isVerified() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (
+        isVerified() && resource.data.ownerUid == request.auth.uid
+      );
+
+      allow create: if isValidId(requestId) &&
+        isVerified() &&
+        isValidRequest(incoming()) &&
+        incoming().id == requestId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+
+      allow update: if isValidId(requestId) &&
+        isAdmin() &&
+        isValidRequest(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: Admin approves or rejects pending request
+          (existing().status == 'pending' &&
+            (incoming().status == 'approved' || incoming().status == 'rejected') &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          // Action 2: Admin syncs user's accountId/name across requests
+          (incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['userId', 'name', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    // Support Tickets & Message Subcollection
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && isVerified() && (
+        isOwner(ticketId) ||
+        (resource != null && existing().ownerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if isBootstrappedAdmin() || (
+        isVerified() && resource.data.ownerUid == request.auth.uid
+      );
+
+      allow create: if isValidId(ticketId) &&
+        isVerified() &&
+        isValidSupportTicket(incoming()) &&
+        incoming().id == ticketId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().reply == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isValidId(ticketId) &&
+        isVerified() &&
+        isValidSupportTicket(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: Admin replies or syncs identity
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'reply', 'userId', 'name', 'updatedAt'
+          ])) ||
+          // Action 2: Ticket owner sends a follow-up message (may clear reply back to '')
+          (existing().ownerUid == request.auth.uid &&
+            (incoming().reply == '' || incoming().reply == existing().reply) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'message', 'reply', 'name', 'userId', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isValidId(ticketId) && isAdmin();
+
+      match /messages/{messageId} {
+        allow get: if isValidId(ticketId) && isValidId(messageId) && isVerified() && (
+          get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.ownerUid == request.auth.uid ||
+          isAdmin()
+        );
+        allow list: if isBootstrappedAdmin() || (
+          isVerified() && resource.data.ownerUid == request.auth.uid
+        );
+
+        allow create: if isValidId(ticketId) &&
+          isValidId(messageId) &&
+          isVerified() &&
+          isValidSupportMessage(incoming()) &&
+          incoming().id == messageId &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/supportTickets/$(ticketId)) && (
+            (incoming().sender == 'user' &&
+              incoming().ownerUid == request.auth.uid &&
+              get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.ownerUid == request.auth.uid) ||
+            (incoming().sender == 'support' &&
+              isAdmin() &&
+              incoming().ownerUid == get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.ownerUid)
+          );
+
+        allow update: if false;
+        allow delete: if isValidId(ticketId) && isValidId(messageId) && isAdmin();
+      }
+    }
+
+    // Admin Activity Logs
+    match /activityLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(logId) &&
+        isAdmin() &&
+        isValidActivityLog(incoming()) &&
+        incoming().id == logId &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    // Explicit Admin Marker Documents
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isValidId(adminUid) &&
+        isBootstrappedAdmin() &&
+        isValidAdminRecord(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(adminUid) && isBootstrappedAdmin();
+    }
+  }
+}

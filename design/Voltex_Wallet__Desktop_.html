@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltex — Wallet (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2a77aa7792ab6f3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7F33FF',
+        'primary-text': '#A377FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5900C7',
+        'on-primary-container': '#F6EDFF',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#000000',
+        'surface': '#09090E',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#06060A',
+        'surface-container-low': '#121212',
+        'surface-container': '#14141E',
+        'surface-container-high': '#1B1B28',
+        'on-surface-variant': '#848E9C',
+        'outline': '#1E1E2D',
+        'outline-variant': '#2C2C40',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-x': '30px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative flex flex-col min-h-screen w-full bg-surface text-on-surface overflow-x-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[280px] z-0" style="background: radial-gradient(circle at center top, rgba(127, 51, 255, 0.20) 0%, transparent 70%);"></div>
+
+    <!-- Desktop Top App Bar -->
+    <header class="relative z-10 w-full border-b border-outline bg-surface">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../voltex-home-desktop/VoltexHomeDesktop.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Voltex">
+                <path d="M8 9L18 28L28 9H22.2L18 17.6L13.8 9H8Z" fill="#7F33FF"></path>
+                <path d="M15.2 9L18 14.8L20.8 9H15.2Z" fill="#FFFFFF"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voltex</span>
+          </a>
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="../voltex-home-desktop/VoltexHomeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Home</a>
+            <a href="../voltex-markets-desktop/VoltexMarketsDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Markets</a>
+            <a href="../voltex-trade-desktop/VoltexTradeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Trade</a>
+            <a href="VoltexWalletDesktop.html" aria-current="page" data-design-text-token="label-md" class="font-label text-label-md text-primary-text">Wallet</a>
+            <a href="../voltex-support/VoltexSupport.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Support</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline px-gutter-sm py-gutter-xs rounded-full">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success">LIVE</span>
+          </div>
+          <a href="../voltex-settings/VoltexSettings.html" aria-label="Settings" class="w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </a>
+          <button type="button" aria-label="Account profile" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center">
+            <span data-design-text-token="label-md">AK</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left Column: Equity & Actions (5 cols) -->
+      <section aria-label="Wallet equity" class="col-span-5 bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Equity</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">0.2577 BTC</span>
+        </div>
+
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">$24,850.40</h1>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface-container-high border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Spot Account</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$20,430.40</span>
+          </div>
+          <div class="bg-surface-container-high border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Funding</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$4,420.00</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <a href="../voltex-deposit-desktop/VoltexDepositDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bg-primary text-on-primary font-label text-label-md py-gutter-sm px-gutter-sm rounded flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_downward</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Deposit</span>
+          </a>
+          <a href="../voltex-withdraw-desktop/VoltexWithdrawDesktop.html" class="bg-surface-container-high border border-outline text-on-surface font-label text-label-md py-gutter-sm px-gutter-sm rounded flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:border-outline-variant">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_upward</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Withdraw</span>
+          </a>
+          <a href="../voltex-trade-desktop/VoltexTradeDesktop.html" class="bg-surface-container-high border border-outline text-on-surface font-label text-label-md py-gutter-sm px-gutter-sm rounded flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:border-outline-variant">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px]">swap_horiz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfer</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Right Column: Assets Table (7 cols) -->
+      <section aria-label="Asset balances" class="col-span-7 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Assets</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">4 Holdings</span>
+        </div>
+
+        <div class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+          <div class="grid grid-cols-12 px-gutter-lg py-gutter-sm">
+            <span data-design-text-token="label-sm" class="col-span-5 font-label text-label-sm text-on-surface-variant">Asset</span>
+            <span data-design-text-token="label-sm" class="col-span-4 text-right font-label text-label-sm text-on-surface-variant">Balance</span>
+            <span data-design-text-token="label-sm" class="col-span-3 text-right font-label text-label-sm text-on-surface-variant">USD Value</span>
+          </div>
+
+          <div class="grid grid-cols-12 items-center px-gutter-lg py-gutter-md">
+            <div class="col-span-5 flex items-center gap-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">USDT</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">TetherUS</span></div>
+            <div class="col-span-4 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">12,420.00</span></div>
+            <div class="col-span-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">$12,420.00</span></div>
+          </div>
+
+          <div class="grid grid-cols-12 items-center px-gutter-lg py-gutter-md">
+            <div class="col-span-5 flex items-center gap-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">BTC</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Bitcoin</span></div>
+            <div class="col-span-4 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">0.0842</span></div>
+            <div class="col-span-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">$8,118.61</span></div>
+          </div>
+
+          <div class="grid grid-cols-12 items-center px-gutter-lg py-gutter-md">
+            <div class="col-span-5 flex items-center gap-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">ETH</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ethereum</span></div>
+            <div class="col-span-4 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">0.8500</span></div>
+            <div class="col-span-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">$3,075.47</span></div>
+          </div>
+
+          <div class="grid grid-cols-12 items-center px-gutter-lg py-gutter-md">
+            <div class="col-span-5 flex items-center gap-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">SOL</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Solana</span></div>
+            <div class="col-span-4 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">5.2643</span></div>
+            <div class="col-span-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">$1,236.32</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

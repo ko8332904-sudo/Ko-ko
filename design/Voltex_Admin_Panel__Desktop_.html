@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltex — Admin Panel (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2a77aa7792ab6f3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7F33FF',
+        'primary-text': '#A377FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5900C7',
+        'on-primary-container': '#F6EDFF',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#000000',
+        'surface': '#09090E',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#06060A',
+        'surface-container-low': '#121212',
+        'surface-container': '#14141E',
+        'surface-container-high': '#1B1B28',
+        'on-surface-variant': '#848E9C',
+        'outline': '#1E1E2D',
+        'outline-variant': '#2C2C40',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-x': '30px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative flex flex-col min-h-screen w-full bg-surface text-on-surface overflow-x-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[280px] z-0" style="background: radial-gradient(circle at center top, rgba(127, 51, 255, 0.20) 0%, transparent 70%);"></div>
+
+    <!-- Admin Desktop Header -->
+    <header class="relative z-10 w-full border-b border-outline bg-surface">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Voltex">
+              <path d="M8 9L18 28L28 9H22.2L18 17.6L13.8 9H8Z" fill="#7F33FF"></path>
+              <path d="M15.2 9L18 14.8L20.8 9H15.2Z" fill="#FFFFFF"></path>
+            </svg>
+          </div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voltex Admin Panel</h1>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary-text bg-surface-container border border-outline px-gutter-sm py-gutter-xs rounded-full">ADMIN</span>
+        </div>
+
+        <a href="../voltex-admin-login/VoltexAdminLogin.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Sign Out</a>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Top Metrics Row -->
+      <section aria-label="Platform metrics" class="grid grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Users</span>
+          <span id="metric-total-users" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1,284</span>
+        </div>
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Liquidity</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text tabular-nums">$4.82M</span>
+        </div>
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pending Requests</span>
+          <span id="pending-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">2</span>
+        </div>
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Support Inbox</span>
+          <span id="support-unread-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">2</span>
+        </div>
+      </section>
+
+      <!-- 2-Column Main Admin Grid -->
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left (5 cols): Balance Control + Pending Requests -->
+        <div class="col-span-5 flex flex-col gap-gutter-lg">
+          <section aria-label="User balance control" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Selected User</span>
+                <span id="ctrl-user-id" data-design-text-token="label-lg" class="font-mono text-label-lg text-on-surface">VTX-1042 · Aung Kyaw</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="ctrl-status-btn" type="button" class="bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-success"><span data-design-text-token="label-sm">Active</span></button>
+                <button id="btn-delete-user" type="button" aria-label="Delete selected user" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline text-error hover:bg-surface inline-flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-[16px]">delete</span></button>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-high border border-outline rounded p-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Current Balance</span>
+              <span id="ctrl-balance" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$24,850.40</span>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Adjust Amount (USDT)</span>
+              <input id="ctrl-amount" type="number" value="500.00" min="0" step="0.01" class="w-full bg-surface-container-high border border-outline rounded text-on-surface font-mono text-mono-md py-gutter-sm px-gutter-md tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button id="btn-add-bal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="bg-primary text-on-primary font-label text-label-md py-gutter-sm px-gutter-md rounded inline-flex items-center justify-center gap-gutter-xs hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+                <span data-design-text-token="label-md">Add Balance</span>
+              </button>
+              <button id="btn-deduct-bal" type="button" class="bg-surface-container-high border border-outline text-on-surface font-label text-label-md py-gutter-sm px-gutter-md rounded inline-flex items-center justify-center gap-gutter-xs hover:border-outline-variant transition-colors duration-state-change ease-state-change">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px]">remove</span>
+                <span data-design-text-token="label-md">Deduct</span>
+              </button>
+            </div>
+          </section>
+
+          <section aria-label="Pending requests" class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pending Requests</h2>
+            <div id="request-list" class="flex flex-col gap-gutter-sm"></div>
+          </section>
+        </div>
+
+        <!-- Right (7 cols): Users Directory, Support Inbox & Activity Log -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <section aria-label="User directory" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Users</h2>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="flex items-center bg-surface-container border border-outline rounded px-gutter-sm">
+                  <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+                  <input id="user-search" type="search" placeholder="Search ID or name..." class="w-48 bg-transparent border-none text-on-surface placeholder-on-surface-variant font-body text-body-md py-gutter-xs px-gutter-xs focus:ring-0 focus:outline-none">
+                </div>
+                <button id="btn-toggle-add-user" type="button" class="bg-surface-container border border-outline text-primary-text font-label text-label-sm px-gutter-md py-gutter-sm rounded inline-flex items-center gap-gutter-xs hover:bg-surface-container-high">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[16px]">person_add</span>
+                  <span data-design-text-token="label-sm">Add User</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="add-user-form" class="hidden bg-surface-container border border-outline rounded-md p-gutter-md grid grid-cols-12 gap-gutter-sm" onsubmit="event.preventDefault();">
+              <input id="new-user-name" type="text" placeholder="Full Name" required class="col-span-5 bg-surface-container-high border border-outline rounded text-on-surface font-body text-body-md py-gutter-xs px-gutter-sm focus:border-primary focus:ring-0 focus:outline-none">
+              <input id="new-user-balance" type="number" value="1000.00" min="0" step="0.01" required class="col-span-4 bg-surface-container-high border border-outline rounded text-on-surface font-mono text-mono-md py-gutter-xs px-gutter-sm tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
+              <button type="submit" class="col-span-3 bg-primary text-on-primary font-label text-label-sm rounded hover:bg-primary-container"><span data-design-text-token="label-sm">Create</span></button>
+            </form>
+
+            <div id="user-list" class="bg-surface-container border border-outline rounded-md divide-y divide-outline"></div>
+          </section>
+
+          <section aria-label="Support inbox" class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Support Inbox</h2>
+            <div id="support-inbox-list" class="grid grid-cols-2 gap-gutter-sm"></div>
+          </section>
+
+          <section aria-label="Admin activity log" class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Activity Log</h2>
+            <div id="activity-log" class="bg-surface-container border border-outline rounded-md divide-y divide-outline"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var users = [
+        { id: 'VTX-1042', name: 'Aung Kyaw', balance: 24850.40, active: true },
+        { id: 'VTX-1089', name: 'Su Myat', balance: 8420.00, active: true },
+        { id: 'VTX-1104', name: 'Kyaw Zin', balance: 51200.75, active: true },
+        { id: 'VTX-1137', name: 'Hnin Wai', balance: 1940.10, active: false },
+        { id: 'VTX-1192', name: 'Min Khant', balance: 14680.00, active: true }
+      ];
+      var requests = [
+        { id: 'REQ-801', userId: 'VTX-1089', name: 'Su Myat', type: 'Deposit', amount: 2500.00, method: 'USDT TRC20' },
+        { id: 'REQ-802', userId: 'VTX-1104', name: 'Kyaw Zin', type: 'Withdraw', amount: 1200.00, method: 'KBZPay' }
+      ];
+      var supportTickets = [
+        { id: '#VTX-9482', userId: 'VTX-1042', name: 'Aung Kyaw', message: 'Check my USDT TRC20 deposit status.', reply: '' },
+        { id: '#VTX-9485', userId: 'VTX-1137', name: 'Hnin Wai', message: 'My account is frozen. How to verify KYC?', reply: '' }
+      ];
+      var logs = [
+        { action: 'Admin session verified via 2FA', time: 'Just now', tone: 'text-primary-text' },
+        { action: 'Frozen account VTX-1137 · Hnin Wai', time: '14m ago', tone: 'text-error' }
+      ];
+
+      var totalUsersCount = 1284;
+      var selectedIdx = 0;
+      var listEl = document.getElementById('user-list');
+      var reqListEl = document.getElementById('request-list');
+      var supportListEl = document.getElementById('support-inbox-list');
+      var supportUnreadEl = document.getElementById('support-unread-count');
+      var logListEl = document.getElementById('activity-log');
+      var pendingCountEl = document.getElementById('pending-count');
+      var metricUsersEl = document.getElementById('metric-total-users');
+      var searchInput = document.getElementById('user-search');
+      var ctrlUser = document.getElementById('ctrl-user-id');
+      var ctrlBalance = document.getElementById('ctrl-balance');
+      var ctrlStatusBtn = document.getElementById('ctrl-status-btn');
+      var deleteUserBtn = document.getElementById('btn-delete-user');
+      var ctrlAmount = document.getElementById('ctrl-amount');
+      var addBtn = document.getElementById('btn-add-bal');
+      var deductBtn = document.getElementById('btn-deduct-bal');
+      var toggleAddUserBtn = document.getElementById('btn-toggle-add-user');
+      var addUserForm = document.getElementById('add-user-form');
+      var newUserName = document.getElementById('new-user-name');
+      var newUserBalance = document.getElementById('new-user-balance');
+
+      function fmtMoney(v) {
+        return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function addLog(action, tone) {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        logs.unshift({ action: action, time: hh + ':' + mm, tone: tone || 'text-on-surface' });
+        if (logs.length > 5) logs.pop();
+        renderLogs();
+      }
+      function renderLogs() {
+        logListEl.innerHTML = '';
+        logs.forEach(function (entry) {
+          var row = document.createElement('div');
+          row.className = 'flex items-center justify-between px-gutter-md py-gutter-sm gap-gutter-sm';
+          row.innerHTML = '<span data-design-text-token="body-md" class="font-body text-body-md ' + entry.tone + '">' + entry.action + '</span><span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant shrink-0">' + entry.time + '</span>';
+          logListEl.appendChild(row);
+        });
+      }
+      function syncControl() {
+        if (users.length === 0) { ctrlUser.textContent = 'No user'; ctrlBalance.textContent = '$0.00'; return; }
+        if (selectedIdx >= users.length) selectedIdx = 0;
+        var u = users[selectedIdx];
+        ctrlUser.textContent = u.id + ' · ' + u.name;
+        ctrlBalance.textContent = fmtMoney(u.balance);
+        ctrlStatusBtn.innerHTML = '<span data-design-text-token="label-sm">' + (u.active ? 'Active' : 'Frozen') + '</span>';
+        ctrlStatusBtn.className = u.active
+          ? 'bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-success'
+          : 'bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-error';
+      }
+      function renderRequests() {
+        pendingCountEl.textContent = String(requests.length);
+        reqListEl.innerHTML = '';
+        requests.forEach(function (req, idx) {
+          var isDeposit = req.type === 'Deposit';
+          var card = document.createElement('div');
+          card.className = 'bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm';
+          card.innerHTML =
+            '<div class="flex items-center justify-between"><div class="flex flex-col"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">' + req.name + ' · ' + req.userId + '</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + req.type + ' via ' + req.method + '</span></div><span data-design-text-token="mono-md" class="font-mono text-mono-md ' + (isDeposit ? 'text-success' : 'text-error') + ' tabular-nums">' + (isDeposit ? '+' : '-') + fmtMoney(req.amount) + '</span></div>' +
+            '<div class="grid grid-cols-2 gap-gutter-sm"><button type="button" data-action="approve" class="bg-primary text-on-primary font-label text-label-sm py-gutter-xs px-gutter-md rounded hover:bg-primary-container"><span data-design-text-token="label-sm">Approve</span></button><button type="button" data-action="reject" class="bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-sm py-gutter-xs px-gutter-md rounded hover:text-on-surface"><span data-design-text-token="label-sm">Reject</span></button></div>';
+          card.querySelector('[data-action="approve"]').addEventListener('click', function () {
+            for (var i = 0; i < users.length; i++) {
+              if (users[i].id === req.userId) { users[i].balance = isDeposit ? users[i].balance + req.amount : Math.max(0, users[i].balance - req.amount); break; }
+            }
+            addLog('Approved ' + req.type.toLowerCase() + ' ' + fmtMoney(req.amount) + ' for ' + req.userId, 'text-success');
+            requests.splice(idx, 1); syncControl(); renderList(); renderRequests();
+          });
+          card.querySelector('[data-action="reject"]').addEventListener('click', function () {
+            addLog('Rejected ' + req.type.toLowerCase() + ' ' + fmtMoney(req.amount) + ' for ' + req.userId, 'text-error');
+            requests.splice(idx, 1); renderRequests();
+          });
+          reqListEl.appendChild(card);
+        });
+      }
+      function renderList() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        listEl.innerHTML = '';
+        users.forEach(function (u, idx) {
+          if (q && u.id.toLowerCase().indexOf(q) === -1 && u.name.toLowerCase().indexOf(q) === -1) return;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left ' + (idx === selectedIdx ? 'bg-surface-container-high' : 'hover:bg-surface-container-high');
+          btn.innerHTML = '<div class="flex flex-col"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">' + u.name + '</span><span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary-text">' + u.id + '</span></div><div class="flex flex-col items-end"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">' + fmtMoney(u.balance) + '</span><span data-design-text-token="label-sm" class="font-label text-label-sm ' + (u.active ? 'text-success' : 'text-error') + '">' + (u.active ? 'Active' : 'Frozen') + '</span></div>';
+          btn.addEventListener('click', function () { selectedIdx = idx; syncControl(); renderList(); });
+          listEl.appendChild(btn);
+        });
+      }
+      function renderSupportInbox() {
+        supportUnreadEl.textContent = String(supportTickets.filter(function (t) { return !t.reply; }).length);
+        supportListEl.innerHTML = '';
+        supportTickets.forEach(function (ticket) {
+          var card = document.createElement('div');
+          card.className = 'bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm';
+          card.innerHTML = '<div class="flex items-center justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">' + ticket.name + '</span><span data-design-text-token="label-sm" class="font-mono text-label-sm ' + (ticket.reply ? 'text-success' : 'text-primary-text') + '">' + (ticket.reply ? 'Replied' : ticket.id) + '</span></div><p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">' + ticket.message + '</p>' + (ticket.reply ? '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Reply: ' + ticket.reply + '</span>' : '<form class="flex items-center gap-gutter-xs" onsubmit="event.preventDefault();"><input type="text" placeholder="Reply..." required class="flex-1 bg-surface-container-high border border-outline rounded text-on-surface font-body text-body-md py-gutter-xs px-gutter-sm focus:border-primary focus:ring-0 focus:outline-none"><button type="submit" class="bg-primary text-on-primary font-label text-label-sm px-gutter-sm py-gutter-xs rounded"><span data-design-text-token="label-sm">Send</span></button></form>');
+          if (!ticket.reply) {
+            var form = card.querySelector('form');
+            var input = card.querySelector('input');
+            form.addEventListener('submit', function () {
+              var msg = (input.value || '').trim();
+              if (!msg) return;
+              ticket.reply = msg; addLog('Replied to ' + ticket.id, 'text-primary-text'); renderSupportInbox();
+            });
+          }
+          supportListEl.appendChild(card);
+        });
+      }
+
+      addBtn.addEventListener('click', function () { if (!users[selectedIdx]) return; var amt = parseFloat(ctrlAmount.value) || 0; users[selectedIdx].balance += amt; addLog('Added ' + fmtMoney(amt) + ' to ' + users[selectedIdx].id, 'text-success'); syncControl(); renderList(); });
+      deductBtn.addEventListener('click', function () { if (!users[selectedIdx]) return; var amt = parseFloat(ctrlAmount.value) || 0; users[selectedIdx].balance = Math.max(0, users[selectedIdx].balance - amt); addLog('Deducted ' + fmtMoney(amt) + ' from ' + users[selectedIdx].id, 'text-error'); syncControl(); renderList(); });
+      ctrlStatusBtn.addEventListener('click', function () { if (!users[selectedIdx]) return; users[selectedIdx].active = !users[selectedIdx].active; addLog((users[selectedIdx].active ? 'Activated ' : 'Froze ') + users[selectedIdx].id, users[selectedIdx].active ? 'text-success' : 'text-error'); syncControl(); renderList(); });
+      deleteUserBtn.addEventListener('click', function () { if (!users[selectedIdx]) return; var removed = users.splice(selectedIdx, 1)[0]; totalUsersCount = Math.max(0, totalUsersCount - 1); metricUsersEl.textContent = totalUsersCount.toLocaleString('en-US'); addLog('Removed user ' + removed.id, 'text-error'); syncControl(); renderList(); });
+      toggleAddUserBtn.addEventListener('click', function () { addUserForm.classList.toggle('hidden'); });
+      addUserForm.addEventListener('submit', function () { var name = (newUserName.value || '').trim(); var bal = parseFloat(newUserBalance.value) || 0; if (!name) return; var newId = 'VTX-' + (1200 + users.length); users.unshift({ id: newId, name: name, balance: bal, active: true }); selectedIdx = 0; totalUsersCount += 1; metricUsersEl.textContent = totalUsersCount.toLocaleString('en-US'); newUserName.value = ''; addUserForm.classList.add('hidden'); addLog('Created user ' + newId, 'text-primary-text'); syncControl(); renderList(); });
+      searchInput.addEventListener('input', renderList);
+
+      syncControl(); renderRequests(); renderList(); renderSupportInbox(); renderLogs();
+    })();
+  </script>
+
+
+</body></html>

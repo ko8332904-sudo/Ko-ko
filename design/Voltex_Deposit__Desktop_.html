@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltex — Deposit (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2a77aa7792ab6f3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7F33FF',
+        'primary-text': '#A377FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5900C7',
+        'on-primary-container': '#F6EDFF',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#000000',
+        'surface': '#09090E',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#06060A',
+        'surface-container-low': '#121212',
+        'surface-container': '#14141E',
+        'surface-container-high': '#1B1B28',
+        'on-surface-variant': '#848E9C',
+        'outline': '#1E1E2D',
+        'outline-variant': '#2C2C40',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-x': '30px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative flex flex-col min-h-screen w-full bg-surface text-on-surface overflow-x-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[280px] z-0" style="background: radial-gradient(circle at center top, rgba(127, 51, 255, 0.20) 0%, transparent 70%);"></div>
+
+    <header class="relative z-10 w-full border-b border-outline bg-surface">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../voltex-home-desktop/VoltexHomeDesktop.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Voltex">
+                <path d="M8 9L18 28L28 9H22.2L18 17.6L13.8 9H8Z" fill="#7F33FF"></path>
+                <path d="M15.2 9L18 14.8L20.8 9H15.2Z" fill="#FFFFFF"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voltex</span>
+          </a>
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="../voltex-home-desktop/VoltexHomeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Home</a>
+            <a href="../voltex-markets-desktop/VoltexMarketsDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Markets</a>
+            <a href="../voltex-trade-desktop/VoltexTradeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Trade</a>
+            <a href="../voltex-wallet-desktop/VoltexWalletDesktop.html" aria-current="page" data-design-text-token="label-md" class="font-label text-label-md text-primary-text">Wallet</a>
+            <a href="../voltex-support/VoltexSupport.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Support</a>
+          </nav>
+        </div>
+        <a href="../voltex-wallet-desktop/VoltexWalletDesktop.html" data-design-text-token="label-md" class="font-label text-label-md text-primary-text hover:underline">Back to Wallet</a>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left (6 cols): Network, QR & Address -->
+      <section aria-label="Deposit address" class="col-span-6 bg-surface-container border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Deposit USDT</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-text bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-full">TetherUS</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-net="Tron (TRC20)" data-addr="TSkEkdSAhxa26LqjPwrxYyDZJdJoSwShBP" data-img="../../uploads/image-736539.png" class="net-btn bg-primary text-on-primary font-label text-label-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-md">TRC20</span></button>
+          <button type="button" data-net="Ethereum (ERC20)" data-addr="0x1df6a16681ccaa492278ee6e88b8f3d2544729b8" data-img="../../uploads/image-487e65.png" class="net-btn bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-md">ERC20</span></button>
+          <button type="button" data-net="BNB Smart Chain (BEP20)" data-addr="0x1df6a16681ccaa492278ee6e88b8f3d2544729b8" data-img="../../uploads/image-764a8d.png" class="net-btn bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-md">BEP20</span></button>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-md">
+          <div class="bg-secondary p-gutter-sm rounded-md overflow-hidden">
+            <img id="deposit-qr-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA8hvPPdzJF-qz0fgKGCzegsc36gljIqOGborfNThs7Qgx-0O1hRZ8t-p617BtTIsG5PHB5NfmaRPOwycXZh2LoG2o2-YwIAJcXfWZc4piMc0dHEnWDzvA-ucKZv9qh4ovXJdC9U4eO6SYUBRr-kL7To-ZBp9Ax9o56pdZHcGZrqFzdEfld7UFdsIt0K69j_3BnsS0XBuqdlrPEOet8QP-xcHSb6xtFMORN3CwO5pn48XAwe4zsoOQdbho" alt="USDT Deposit QR Code" class="w-48 h-48 object-contain rounded" data-stitch-original-src="98a5febfdfd4b8f0===../../uploads/image-736539.png">
+          </div>
+          <div class="w-full flex flex-col gap-gutter-xs text-center">
+            <span id="deposit-net-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Wallet Address · Tron (TRC20)</span>
+            <p id="deposit-address" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface break-all text-balance bg-surface-container-high border border-outline rounded p-gutter-md">TSkEkdSAhxa26LqjPwrxYyDZJdJoSwShBP</p>
+          </div>
+          <button id="copy-addr-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full bg-primary text-on-primary font-label text-label-lg py-gutter-md px-gutter-lg rounded inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px]">content_copy</span>
+            <span id="copy-addr-label" data-design-text-token="label-lg">Copy Address</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right (6 cols): Details & Receipt Proof -->
+      <div class="col-span-6 flex flex-col gap-gutter-lg">
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Minimum Deposit</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">10.00 USDT</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Expected Arrival</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">~2 mins (1 confirmation)</span>
+          </div>
+        </div>
+
+        <form id="deposit-proof-form" class="bg-surface-container border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Submit Deposit Proof</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Transfer Amount (USDT)</span>
+            <input id="deposit-amt" type="number" min="10" step="0.01" placeholder="e.g. 500.00" required class="w-full bg-surface-container-high border border-outline rounded text-on-surface placeholder-on-surface-variant font-mono text-mono-md py-gutter-sm px-gutter-md tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
+          </label>
+          <label class="block w-full cursor-pointer">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Upload transfer receipt</span>
+            <input id="receipt-file" type="file" accept="image/*" class="sr-only">
+            <div class="bg-surface-container-high border border-outline rounded p-gutter-md flex items-center justify-between hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span aria-hidden="true" class="material-symbols-outlined text-primary-text text-[20px]">upload_file</span>
+                <span id="receipt-filename" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Upload Transfer Receipt</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-text">Browse</span>
+            </div>
+          </label>
+          <button type="submit" class="w-full bg-primary text-on-primary font-label text-label-lg py-gutter-md px-gutter-lg rounded transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+            <span data-design-text-token="label-lg">Submit Deposit</span>
+          </button>
+          <p id="deposit-proof-status" class="hidden text-center font-label text-label-sm text-success">
+            <span data-design-text-token="label-sm">Deposit submitted · Pending admin review</span>
+          </p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var netBtns = document.querySelectorAll('.net-btn');
+      var addrEl = document.getElementById('deposit-address');
+      var netLabel = document.getElementById('deposit-net-label');
+      var qrImg = document.getElementById('deposit-qr-img');
+      var copyBtn = document.getElementById('copy-addr-btn');
+      var copyLabel = document.getElementById('copy-addr-label');
+      var receiptInput = document.getElementById('receipt-file');
+      var receiptName = document.getElementById('receipt-filename');
+      var proofForm = document.getElementById('deposit-proof-form');
+      var proofStatus = document.getElementById('deposit-proof-status');
+
+      netBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var net = btn.getAttribute('data-net');
+          var addr = btn.getAttribute('data-addr');
+          var img = btn.getAttribute('data-img');
+          netBtns.forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'net-btn bg-primary text-on-primary font-label text-label-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change'
+              : 'net-btn bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change';
+          });
+          if (addrEl) addrEl.textContent = addr;
+          if (netLabel) netLabel.textContent = 'Wallet Address · ' + net;
+          if (qrImg && img) qrImg.src = img;
+        });
+      });
+
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'Address Copied';
+          setTimeout(function () { copyLabel.textContent = 'Copy Address'; }, 1800);
+        });
+      }
+      if (receiptInput && receiptName) {
+        receiptInput.addEventListener('change', function () {
+          if (receiptInput.files && receiptInput.files[0]) {
+            receiptName.textContent = receiptInput.files[0].name;
+            receiptName.className = 'font-body text-body-md text-on-surface';
+          }
+        });
+      }
+      if (proofForm && proofStatus) {
+        proofForm.addEventListener('submit', function () { proofStatus.classList.remove('hidden'); });
+      }
+    })();
+  </script>
+
+
+</body></html>
